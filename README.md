@@ -2,10 +2,10 @@
 
 A browser-based memory training tool that generates random **numbers**, **emoji**, and **words** so you can practice the techniques of memory athletes on fresh material — because real life rarely hands you something you have already rehearsed.
 
-**Live app:** <https://radius.center/mnemonics/memory.html>
+**Live app:** <https://radius.center/mnemonics/mnemonics.html>
 **Help & guide:** <https://radius.center/mnemonics/help.html>
 
-Current version: **1.7.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/mnemonics/help.html).
+Current version: **1.7.1** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/mnemonics/help.html).
 
 ---
 
@@ -102,9 +102,9 @@ For this app, total recall is the horizon, not the starting line. Every session 
 
 | Path | Purpose |
 | --- | --- |
-| `memory.html` | The app itself — a single self-contained HTML file (no build step, no dependencies). |
+| `mnemonics.html` | The app itself — a single self-contained HTML file (no build step, no dependencies). |
 | `help.html` | In-app help page and mnemonics guide (source of most of this README). |
-| `index.html` | Redirect stub that sends visitors to `memory.html`. |
+| `index.html` | Redirect stub that sends visitors to `mnemonics.html`. |
 | `DEMO.html` | Standalone demo page. |
 | `VERSION` | Source of truth for the app version (semantic `MAJOR.MINOR.PATCH`). |
 | `manifest.json` + `icons/` | Web app manifest and installable PWA icons (192, 512, maskable 512). |
@@ -116,14 +116,14 @@ The sibling folders `../mnemonics-android/` (TWA build scripts + private signing
 
 ## Running it
 
-There is nothing to install. Open `memory.html` in any modern browser, or serve the folder with any static file server.
+There is nothing to install. Open `mnemonics.html` in any modern browser, or serve the folder with any static file server.
 
 To build the optional desktop version, see [`tauri/README.md`](tauri/README.md) (requires Rust and Node.js).
 
 ## Android app
 
 `mnemonics.apk` is a Trusted Web Activity (TWA) wrapper around the live web app at
-<https://radius.center/mnemonics/memory.html>. It opens full screen without browser UI and loads
+<https://radius.center/mnemonics/mnemonics.html>. It opens full screen without browser UI and loads
 the live site, so web updates appear immediately; a new APK is rebuilt with every release to bump
 the Android version.
 
@@ -152,7 +152,7 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 
 1. `VERSION`
 2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the version history table
-3. The version badge at the top of `help.html` and the `app-version` meta tags in `memory.html` and `help.html`
+3. The version badge at the top of `help.html` and the `app-version` meta tags in `mnemonics.html` and `help.html`
 4. The Android `versionName` / `versionCode` (via `../mnemonics-android/build-apk.sh`, which reads `VERSION`) and the iOS build (via `../mnemonics-ios/build-ipa.sh` on macOS)
 
 | Version | Date | Changes |
@@ -167,9 +167,10 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 | 1.4.1 | 2025-10-29 | Generate button defaulted |
 | 1.4.2 | 2026-07-14 | Solution files added |
 | 1.5.0 | 2026-11-26 | Layout changes |
-| 1.6.0 | 2026-12-06 | Larger mobile display (text, buttons, switch, help button); dark/light switch matched to the Radius.Center style; help button set to 37.95×25 px bold; button row wraps on small screens; `index.html` redirects to `memory.html`; help page rewritten with instructions, mnemonics background, techniques, Total Recall and practice tips |
-| 1.6.1 | 2026-12-07 | README added; SEO for `memory.html` and `help.html` (structured data, Open Graph, Twitter cards, single H1) |
+| 1.6.0 | 2026-12-06 | Larger mobile display (text, buttons, switch, help button); dark/light switch matched to the Radius.Center style; help button set to 37.95×25 px bold; button row wraps on small screens; `index.html` redirects to the app page; help page rewritten with instructions, mnemonics background, techniques, Total Recall and practice tips |
+| 1.6.1 | 2026-12-07 | README added; SEO for `mnemonics.html` and `help.html` (structured data, Open Graph, Twitter cards, single H1) |
 | 1.7.0 | 2026-12-23 | Version tracking with `VERSION`; version shown on the help page and README; web manifest and icons; Android APK, iOS project and self-host installers (`INSTALL.sh` / `INSTALL.ps1`) |
+| 1.7.1 | 2026-12-23 | Renamed `memory.html` to `mnemonics.html`; updated all links, redirects, demo wrapper, manifest, README, Android/iOS wrappers and installers; rebuilt `mnemonics.apk` |
 
 Earlier versions are reconstructed from the repository history before versioning was introduced; 1.7.0 is the first release with an explicit `VERSION` file.
 
