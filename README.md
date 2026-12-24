@@ -111,8 +111,10 @@ For this app, total recall is the horizon, not the starting line. Every session 
 | `mnemonics.apk` | Android app (Trusted Web Activity wrapping the live site). |
 | `INSTALL.sh` / `INSTALL.ps1` | Self-host installers for macOS/Linux (bash) and Windows (PowerShell). |
 | `tauri/` | Optional Tauri wrapper for building a cross-platform desktop app. |
+| `mnemonics-android/` | Android TWA build project, signing key and `assetlinks.json` (git-ignored; private — do not deploy). |
+| `mnemonics-ios/` | XcodeGen project and `build-ipa.sh` for `mnemonics.ipa` (git-ignored; do not deploy). |
 
-The sibling folders `../mnemonics-android/` (TWA build scripts + private signing key) and `../mnemonics-ios/` (XcodeGen WKWebView wrapper) sit outside this public web folder.
+The packaging folders `mnemonics-android/` (TWA build scripts + private signing key) and `mnemonics-ios/` (XcodeGen WKWebView wrapper) sit inside this folder but are listed in `.gitignore`, so they are not pushed to GitHub and must not be uploaded to the web server.
 
 ## Running it
 
@@ -128,13 +130,13 @@ the live site, so web updates appear immediately; a new APK is rebuilt with ever
 the Android version.
 
 - Package: `center.radius.mnemonics`
-- Version: matches `VERSION` (currently 1.7.0, versionCode 10700)
-- Rebuild: run `../mnemonics-android/build-apk.sh` in Git Bash (regenerates the TWA project from
+- Version: matches `VERSION` (currently 1.7.1, versionCode 10701)
+- Rebuild: run `mnemonics-android/build-apk.sh` in Git Bash (regenerates the TWA project from
   `VERSION` and `manifest.json`, builds, aligns, signs, and copies `mnemonics.apk` here)
 
 ## iOS app
 
-The sibling `../mnemonics-ios/` folder is an XcodeGen + Swift `WKWebView` wrapper (bundle
+The `mnemonics-ios/` folder is an XcodeGen + Swift `WKWebView` wrapper (bundle
 `center.radius.mnemonics`, iOS 15+) that loads the live site full screen. `.ipa` files can only be
 built on macOS with Xcode, so `build-ipa.sh` is run on a Mac to produce `mnemonics.ipa` with the
 version from `VERSION`.
@@ -153,7 +155,7 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 1. `VERSION`
 2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the version history table
 3. The version badge at the top of `help.html` and the `app-version` meta tags in `mnemonics.html` and `help.html`
-4. The Android `versionName` / `versionCode` (via `../mnemonics-android/build-apk.sh`, which reads `VERSION`) and the iOS build (via `../mnemonics-ios/build-ipa.sh` on macOS)
+4. The Android `versionName` / `versionCode` (via `mnemonics-android/build-apk.sh`, which reads `VERSION`) and the iOS build (via `mnemonics-ios/build-ipa.sh` on macOS)
 
 | Version | Date | Changes |
 | --- | --- | --- |
