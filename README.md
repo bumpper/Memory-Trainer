@@ -2,7 +2,10 @@
 
 A browser-based memory training tool that generates random **numbers**, **emoji**, and **words** so you can practice the techniques of memory athletes on fresh material — because real life rarely hands you something you have already rehearsed.
 
-Live version: <https://radius.center/mnemonics/memory.html>
+**Live app:** <https://radius.center/mnemonics/memory.html>
+**Help & guide:** <https://radius.center/mnemonics/help.html>
+
+Current version: **1.7.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/mnemonics/help.html).
 
 ---
 
@@ -103,13 +106,72 @@ For this app, total recall is the horizon, not the starting line. Every session 
 | `help.html` | In-app help page and mnemonics guide (source of most of this README). |
 | `index.html` | Redirect stub that sends visitors to `memory.html`. |
 | `DEMO.html` | Standalone demo page. |
+| `VERSION` | Source of truth for the app version (semantic `MAJOR.MINOR.PATCH`). |
+| `manifest.json` + `icons/` | Web app manifest and installable PWA icons (192, 512, maskable 512). |
+| `mnemonics.apk` | Android app (Trusted Web Activity wrapping the live site). |
+| `INSTALL.sh` / `INSTALL.ps1` | Self-host installers for macOS/Linux (bash) and Windows (PowerShell). |
 | `tauri/` | Optional Tauri wrapper for building a cross-platform desktop app. |
+
+The sibling folders `../mnemonics-android/` (TWA build scripts + private signing key) and `../mnemonics-ios/` (XcodeGen WKWebView wrapper) sit outside this public web folder.
 
 ## Running it
 
 There is nothing to install. Open `memory.html` in any modern browser, or serve the folder with any static file server.
 
 To build the optional desktop version, see [`tauri/README.md`](tauri/README.md) (requires Rust and Node.js).
+
+## Android app
+
+`mnemonics.apk` is a Trusted Web Activity (TWA) wrapper around the live web app at
+<https://radius.center/mnemonics/memory.html>. It opens full screen without browser UI and loads
+the live site, so web updates appear immediately; a new APK is rebuilt with every release to bump
+the Android version.
+
+- Package: `center.radius.mnemonics`
+- Version: matches `VERSION` (currently 1.7.0, versionCode 10700)
+- Rebuild: run `../mnemonics-android/build-apk.sh` in Git Bash (regenerates the TWA project from
+  `VERSION` and `manifest.json`, builds, aligns, signs, and copies `mnemonics.apk` here)
+
+## iOS app
+
+The sibling `../mnemonics-ios/` folder is an XcodeGen + Swift `WKWebView` wrapper (bundle
+`center.radius.mnemonics`, iOS 15+) that loads the live site full screen. `.ipa` files can only be
+built on macOS with Xcode, so `build-ipa.sh` is run on a Mac to produce `mnemonics.ipa` with the
+version from `VERSION`.
+
+## Self-host installer
+
+`INSTALL.sh` (macOS/Linux, bash) and `INSTALL.ps1` (Windows, PowerShell) check the prerequisites
+(Git and a web server — the app is static HTML/JS, so no Node.js, PHP or database is needed), offer
+to install anything missing and optionally upgrade existing tools, then clone this repository from
+GitHub into `<web root>/mnemonics`.
+
+## Version history
+
+Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor version, fixes and housekeeping bump the patch version. `VERSION` is the source of truth. On every update, the same number must be updated in all of these places:
+
+1. `VERSION`
+2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the version history table
+3. The version badge at the top of `help.html` and the `app-version` meta tags in `memory.html` and `help.html`
+4. The Android `versionName` / `versionCode` (via `../mnemonics-android/build-apk.sh`, which reads `VERSION`) and the iOS build (via `../mnemonics-ios/build-ipa.sh` on macOS)
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| 1.0.0 | 2025-09-25 | Initial release: memory training app with random number generation, triangle/square layouts, styled text, dark mode |
+| 1.1.0 | 2025-09-30 | Guess mode added |
+| 1.1.1 | 2025-10-03 | Bug fixes |
+| 1.2.0 | 2025-10-10 | Tauri desktop configuration added |
+| 1.2.1 | 2025-10-14 | Icon set updated |
+| 1.3.0 | 2025-10-14 | Column layout added |
+| 1.4.0 | 2025-10-17 | Custom item lists added |
+| 1.4.1 | 2025-10-29 | Generate button defaulted |
+| 1.4.2 | 2026-07-14 | Solution files added |
+| 1.5.0 | 2026-11-26 | Layout changes |
+| 1.6.0 | 2026-12-06 | Larger mobile display (text, buttons, switch, help button); dark/light switch matched to the Radius.Center style; help button set to 37.95×25 px bold; button row wraps on small screens; `index.html` redirects to `memory.html`; help page rewritten with instructions, mnemonics background, techniques, Total Recall and practice tips |
+| 1.6.1 | 2026-12-07 | README added; SEO for `memory.html` and `help.html` (structured data, Open Graph, Twitter cards, single H1) |
+| 1.7.0 | 2026-12-23 | Version tracking with `VERSION`; version shown on the help page and README; web manifest and icons; Android APK, iOS project and self-host installers (`INSTALL.sh` / `INSTALL.ps1`) |
+
+Earlier versions are reconstructed from the repository history before versioning was introduced; 1.7.0 is the first release with an explicit `VERSION` file.
 
 ## License
 

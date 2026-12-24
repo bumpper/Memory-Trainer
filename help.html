@@ -13,9 +13,11 @@
     <meta name="author" content="Radius.Center" />
     <meta name="distribution" content="Global" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="app-version" content="1.7.0" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://radius.center/mnemonics/help.html" />
+    <link rel="manifest" href="manifest.json" />
 
     <!-- Icons and Theme -->
     <link rel="icon" type="image/png" href="favicon.png" />
@@ -211,6 +213,19 @@
         .toggle-switch .moon { left: 6px; color: #ffffff; }
 
         /* Hero */
+        .version {
+            display: inline-block;
+            margin: 0 0 12px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.03em;
+            color: var(--accent-strong);
+            background: var(--card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
         h1 {
             margin: 0 0 10px;
             font-size: clamp(28px, 5vw, 40px);
@@ -401,6 +416,7 @@
             </div>
         </div>
 
+        <p class="version">Version 1.7.0</p>
         <h1>Help &amp; Mnemonics Guide</h1>
         <p class="lead">Memory Training generates random numbers, emoji, and words so you can practice the techniques of memory athletes on fresh material &mdash; after all, real life rarely hands you something you have already rehearsed.</p>
 
