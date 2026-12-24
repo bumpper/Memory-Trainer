@@ -35,7 +35,7 @@ Use this checklist to track development progress and ensure all aspects of the p
 ## 💻 Source Code
 
 ### Frontend
-- [x] index.html - Main application (memory.html)
+- [x] index.html - Main application (mnemonics.html)
 - [x] help.html - Help documentation
 - [x] DEMO.html - Demo page
 - [x] help_files/ - Supporting files

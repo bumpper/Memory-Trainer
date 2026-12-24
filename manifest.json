@@ -3,7 +3,7 @@
   "short_name": "Memory Training",
   "description": "Free memory training game: generate random numbers, words, and emoji, memorize them with a memory palace, then test recall in Guess mode.",
   "id": "./",
-  "start_url": "./memory.html",
+  "start_url": "./mnemonics.html",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

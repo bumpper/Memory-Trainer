@@ -26,7 +26,7 @@ Mnemonics is a desktop memory training application built with Tauri 2.0. It help
 ```
 mnemonics/
 ├── src/                          # Frontend source files
-│   ├── index.html               # Main application (memory.html)
+│   ├── index.html               # Main application (mnemonics.html)
 │   ├── help.html                # Help documentation
 │   ├── DEMO.html                # Demo page
 │   └── help_files/              # Supporting files for help
