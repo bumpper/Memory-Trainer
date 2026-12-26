@@ -1,0 +1,19 @@
+{
+  "name": "Memory Training",
+  "short_name": "Memory Training",
+  "description": "Free memory training game: generate random numbers, words, and emoji, memorize them with a memory palace, then test recall in Guess mode.",
+  "id": "./",
+  "start_url": "./mnemonics.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#007bff",
+  "categories": ["education", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

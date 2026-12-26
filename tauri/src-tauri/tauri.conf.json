@@ -1,17 +1,16 @@
 {
   "$schema": "https://schema.tauri.app/config/2.0",
   "productName": "Mnemonics",
-  "version": "1.0.0",
+  "version": "1.8.0",
   "identifier": "center.radius.mnemonics",
   "build": {
     "beforeDevCommand": "",
-    "beforeBuildCommand": "",
-    "devUrl": "../src",
+    "beforeBuildCommand": "node scripts/sync-web.js",
     "frontendDist": "../src"
   },
   "bundle": {
     "active": true,
-    "targets": ["msi", "nsis", "deb", "rpm", "dmg", "app"],
+    "targets": "all",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -28,8 +27,10 @@
       },
       "nsis": {
         "installerIcon": "icons/icon.ico",
-        "installMode": "perUser",
-        "languages": ["en-US"],
+        "installMode": "currentUser",
+        "languages": [
+          "en-US"
+        ],
         "displayLanguageSelector": false
       }
     },
@@ -51,10 +52,10 @@
     },
     "resources": [],
     "externalBin": [],
-    "copyright": "Copyright © 2025 Radius.Center",
+    "copyright": "Copyright © 2026 Radius.Center",
     "category": "Education",
-    "shortDescription": "Memory training tool with random number generation",
-    "longDescription": "Practice memorization with customizable random number sequences for cognitive enhancement. Features include styled text, emoji support, word generation, dark mode, and guess mode with percentage tracking."
+    "shortDescription": "Memory Training - Desktop Application",
+    "longDescription": "Practice memory techniques on fresh material. Generate random numbers, emoji, and words in triangle, square, or column layouts; mask items to recall them; test yourself in Guess mode with percentage tracking; build custom item lists; and switch between dark and light mode. Works fully offline."
   },
   "app": {
     "windows": [
@@ -70,11 +71,7 @@
       }
     ],
     "security": {
-      "csp": null,
-      "assetProtocol": {
-        "enable": true,
-        "scope": ["**"]
-      }
+      "csp": null
     }
   }
 }

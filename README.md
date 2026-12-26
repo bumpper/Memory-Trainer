@@ -5,7 +5,7 @@ A browser-based memory training tool that generates random **numbers**, **emoji*
 **Live app:** <https://radius.center/mnemonics/mnemonics.html>
 **Help & guide:** <https://radius.center/mnemonics/help.html>
 
-Current version: **1.7.1** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/mnemonics/help.html).
+Current version: **1.8.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/mnemonics/help.html).
 
 ---
 
@@ -110,7 +110,9 @@ For this app, total recall is the horizon, not the starting line. Every session 
 | `manifest.json` + `icons/` | Web app manifest and installable PWA icons (192, 512, maskable 512). |
 | `mnemonics.apk` | Android app (Trusted Web Activity wrapping the live site). |
 | `INSTALL.sh` / `INSTALL.ps1` | Self-host installers for macOS/Linux (bash) and Windows (PowerShell). |
-| `tauri/` | Optional Tauri wrapper for building a cross-platform desktop app. |
+| `tauri/` | Tauri 2 desktop wrapper (embeds the web app; version synced from `VERSION`). |
+| `mnemonics.exe`, `mnemonics-arm64.exe` | Windows desktop app, standalone exe (x86-64 and ARM64). |
+| `mnemonics`, `mnemonics.deb`, `mnemonics.rpm`, `mnemonics-arm64`, `mnemonics-arm64.deb`, `mnemonics-arm64.rpm` | Linux desktop app (x86-64 and ARM64). |
 | `mnemonics-android/` | Android TWA build project, signing key and `assetlinks.json` (git-ignored; private — do not deploy). |
 | `mnemonics-ios/` | XcodeGen project and `build-ipa.sh` for `mnemonics.ipa` (git-ignored; do not deploy). |
 
@@ -120,7 +122,27 @@ The packaging folders `mnemonics-android/` (TWA build scripts + private signing 
 
 There is nothing to install. Open `mnemonics.html` in any modern browser, or serve the folder with any static file server.
 
-To build the optional desktop version, see [`tauri/README.md`](tauri/README.md) (requires Rust and Node.js).
+## Desktop app
+
+The Tauri 2 desktop wrapper in `tauri/` embeds the current web app and builds standalone apps that
+work offline. Its version fields (`package.json`, `package-lock.json`, `src-tauri/Cargo.toml`,
+`src-tauri/Cargo.lock` and `src-tauri/tauri.conf.json`) are synced from `VERSION` by
+`tauri/scripts/sync-web.js`, which also refreshes the embedded copy in `tauri/src/` and runs
+automatically before every desktop build.
+
+Desktop builds are saved in this folder next to `mnemonics.html` (no suffix = x86-64, `-arm64` =
+ARM64):
+
+| Platform | Architecture | Files | How to build |
+| --- | --- | --- | --- |
+| Windows | x64 | `mnemonics.exe` | `cd tauri && npm run build:windows` |
+| Windows | ARM64 | `mnemonics-arm64.exe` | `cd tauri && npm run build:windows:arm64` |
+| Linux | x64 | `mnemonics`, `mnemonics.deb`, `mnemonics.rpm` | `cd tauri && ./scripts/build-linux-vps.sh` |
+| Linux | ARM64 | `mnemonics-arm64`, `mnemonics-arm64.deb`, `mnemonics-arm64.rpm` | `cd tauri && ./scripts/build-linux-vps.sh` |
+| macOS | Intel / Apple Silicon | `mnemonics.dmg`, `mnemonics-arm64.dmg` | build on a Mac (see [`tauri/README.md`](tauri/README.md)) |
+
+See [`tauri/README.md`](tauri/README.md) for prerequisites, ARM64 cross-build instructions for each
+operating system, and the full release checklist.
 
 ## Android app
 
@@ -130,7 +152,7 @@ the live site, so web updates appear immediately; a new APK is rebuilt with ever
 the Android version.
 
 - Package: `center.radius.mnemonics`
-- Version: matches `VERSION` (currently 1.7.1, versionCode 10701)
+- Version: matches `VERSION` (currently 1.8.0, versionCode 10800)
 - Rebuild: run `mnemonics-android/build-apk.sh` in Git Bash (regenerates the TWA project from
   `VERSION` and `manifest.json`, builds, aligns, signs, and copies `mnemonics.apk` here)
 
@@ -156,6 +178,7 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the version history table
 3. The version badge at the top of `help.html` and the `app-version` meta tags in `mnemonics.html` and `help.html`
 4. The Android `versionName` / `versionCode` (via `mnemonics-android/build-apk.sh`, which reads `VERSION`) and the iOS build (via `mnemonics-ios/build-ipa.sh` on macOS)
+5. The desktop builds: run `tauri/scripts/sync-web.sh` (also runs automatically before every Tauri build), then rebuild `mnemonics.exe` and `mnemonics-arm64.exe` on Windows, the six Linux files with `tauri/scripts/build-linux-vps.sh` on the VPS, and `mnemonics.dmg` / `mnemonics-arm64.dmg` on a Mac (see [`tauri/README.md`](tauri/README.md))
 
 | Version | Date | Changes |
 | --- | --- | --- |
@@ -173,6 +196,7 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 | 1.6.1 | 2026-12-07 | README added; SEO for `mnemonics.html` and `help.html` (structured data, Open Graph, Twitter cards, single H1) |
 | 1.7.0 | 2026-12-23 | Version tracking with `VERSION`; version shown on the help page and README; web manifest and icons; Android APK, iOS project and self-host installers (`INSTALL.sh` / `INSTALL.ps1`) |
 | 1.7.1 | 2026-12-23 | Renamed `memory.html` to `mnemonics.html`; updated all links, redirects, demo wrapper, manifest, README, Android/iOS wrappers and installers; rebuilt `mnemonics.apk` |
+| 1.8.0 | 2026-12-25 | Refreshed Tauri 2 desktop wrapper (Tauri 2.13.1) embedding the current web app with version synced from `VERSION`; standalone Windows exes (x64 + ARM64), Linux binaries/.deb/.rpm (x64 + ARM64) built on the VPS, macOS DMG build instructions; desktop builds rebuilt on every release |
 
 Earlier versions are reconstructed from the repository history before versioning was introduced; 1.7.0 is the first release with an explicit `VERSION` file.
 
